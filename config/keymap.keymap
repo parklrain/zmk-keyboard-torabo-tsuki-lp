@@ -11,36 +11,50 @@
         combo_lpar {
             bindings = <&kp LPAR>;
             key-positions = <15 14>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <100>;
         };
 
         combo_rpar {
             bindings = <&kp RPAR>;
             key-positions = <20 21>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <100>;
         };
 
         combo_next {
             bindings = <&mkp MB5>;
             key-positions = <32 46>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <100>;
         };
 
         combo_prev {
             bindings = <&mkp MB4>;
             key-positions = <33 47>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <100>;
         };
 
         combo_lclk {
             bindings = <&mkp LCLK>;
             key-positions = <48 34>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <100>;
         };
 
         combo_rclk {
             bindings = <&mkp RCLK>;
             key-positions = <35 49>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <100>;
         };
 
         combo_mclk {
             bindings = <&mkp MCLK>;
             key-positions = <48 49>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <100>;
         };
 
         combo_bapc {
@@ -126,6 +140,8 @@
         combo_lshft {
             bindings = <&kp LSHFT>;
             key-positions = <15 27 15>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <100>;
         };
 
         combo_lalt {
@@ -146,11 +162,15 @@
         combo_rshft {
             bindings = <&kp RSHFT>;
             key-positions = <20 34>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <100>;
         };
 
         combo_ralt {
             bindings = <&kp LALT>;
             key-positions = <21 35>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <100>;
         };
     };
 
