@@ -1,14 +1,21 @@
+# ⚠ zmk 本体は「追記」ではなく「置き換え」です。
+#    既存の  - name: zmk / remote: zmkfirmware / revision: v0.3  の3〜4行を必ず削除してください。
+#    同名の project が2つあると west が Malformed manifest（used twice）で落ちます。
+
+# ⚠ zmk-driver-iqs7211e は「追記」ではなく「置き換え」です。
+#    既存の  - name: zmk-driver-iqs7211e / remote: sekigon-gonnoc  の2〜3行を必ず削除してください。
+#    同名の project が2つあると west が Malformed manifest（used twice）で落ちます。
+
 manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
     - name: sekigon-gonnoc
       url-base: https://github.com/sekigon-gonnoc
+    # …既存はそのまま…
+    - name: tak-2025
+      url-base: https://github.com/tak-2025
   projects:
-    - name: zmk
-      remote: zmkfirmware
-      revision: v0.3
-      import: app/west.yml
     - name: zmk-component-bmp-boost
       remote: sekigon-gonnoc
       import: west.yml
@@ -19,8 +26,6 @@ manifest:
     - name: zmk-driver-paw3222
       remote: sekigon-gonnoc
       revision: torabo-tsuki
-    - name: zmk-driver-iqs7211e
-      remote: sekigon-gonnoc
     - name: zmk-feature-cdc-acm-bootloader-trigger
       remote: sekigon-gonnoc
       revision: v0.2
@@ -31,5 +36,25 @@ manifest:
       remote: sekigon-gonnoc
     - name: zmk-driver-hires-dial
       remote: sekigon-gonnoc
+          # …既存はそのまま…
+    # ↓ 既存の zmk エントリを削除した上で、これを入れる。
+    #   v0.3 + トンネルの RPC subsystem（torabo-rpc-tunnel が要求する）と、
+    #   タイミング調整のフック <zmk/torabo_timing.h>（torabo-timing / -split）。
+    #   この fork の app/west.yml が torabo.proto 入りの zmk-studio-messages fork も
+    #   連れてくるので、messages をここに書き足す必要はない。
+    #   dev 固定: fork の main は上流追従用に空けてあるので触らない。
+    - name: zmk
+      remote: tak-2025
+      revision: dev
+      import: app/west.yml
+    # ↓ 既存の zmk-driver-iqs7211e エントリを削除した上で、これを入れる。
+    #   press&hold -> INPUT_BTN_2 を出す改変入り fork（GPL-3.0 のまま）。
+    #   上流(sekigon-gonnoc/master)のままだと Studio の「長押し」割当が無反応。
+    - name: zmk-driver-iqs7211e
+      remote: tak-2025
+      revision: torabo-tsuki
+    - name: torabo-tsuki_ext_FW
+      remote: tak-2025
+      revision: main
   self:
     path: config
